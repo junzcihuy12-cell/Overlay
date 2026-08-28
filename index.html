@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Engine Studio Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <main class="studio-card">
+        <header class="studio-header">
+            <div class="logo-badge">LIVE</div>
+            <h1>Stream Control Studio</h1>
+            <p>Konversi Media & FPS Limiter Real-time</p>
+        </header>
+
+        <section class="controls-container">
+            <div class="file-dropzone" id="dropzone">
+                <input type="file" id="videoInput" accept="video/*">
+                <div class="dropzone-content">
+                    <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>
+                    <p id="fileLabel">Drag & drop video atau <span>Pilih File</span></p>
+                </div>
+            </div>
+
+            <div class="toggle-group">
+                <div class="toggle-item">
+                    <label class="switch">
+                        <input type="checkbox" id="loopToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <div class="toggle-text">
+                        <span>Auto-Looping</span>
+                        <small>Ulangi video tanpa jeda</small>
+                    </div>
+                </div>
+
+                <div class="toggle-item">
+                    <label class="switch">
+                        <input type="checkbox" id="chromaToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <div class="toggle-text">
+                        <span>Hapus Background (Chroma Key)</span>
+                        <small>Filter transparan hijau/hitam</small>
+                    </div>
+                </div>
+
+                <div class="fps-control-item">
+                    <div class="fps-header">
+                        <span>FPS Limiter: <strong id="fpsVal">30</strong> FPS</span>
+                        <small>Menghemat CPU / Performa Stream</small>
+                    </div>
+                    <input type="range" id="fpsRange" min="5" max="60" value="30" step="1">
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Streaming Source URL (Gunakan Link Ini di OBS Browser Source)</label>
+                <div class="url-input-wrapper">
+                    <input type="text" id="videoUrl" readonly placeholder="Salin URL halaman ini setelah upload...">
+                    <button id="copyBtn" onclick="copyLink()">
+                        <span>Copy URL Page</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-container">
+            <div class="preview-header">
+                <span>Live Monitor</span>
+                <span class="status-indicator" id="statusBadge">OFFLINE</span>
+            </div>
+            <div class="video-wrapper">
+                <video id="mainVideo" autoplay loop muted playsinline></video>
+                <canvas id="chromaCanvas"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
